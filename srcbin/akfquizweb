@@ -1597,7 +1597,7 @@ $doctype
 </div>
 
 <p>$prg_version<br>
-Copyright © 2011
+Copyright © 2019
 <a rel='external' target='_blank' href='http://akfoerster.de'>Andreas K. Förster</a></p>
 EOF
 
@@ -1685,7 +1685,7 @@ EOF
 sub version {
   print <<EOF;
 $prg_version
-Copyright (C) 2011 Andreas K. Foerster
+Copyright (C) 2019 Andreas K. Foerster
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU Affero General Public License as
