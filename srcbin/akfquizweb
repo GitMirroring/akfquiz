@@ -2,7 +2,7 @@
 
 ############################################################################
 # AKFQuizWeb - Quiz-program for the CGI interface of a webserver           #
-# Copyright (C) 2010,2011 Andreas K. Foerster <akfquiz@akfoerster.de>      #
+# Copyright (C) 2010,2011,2019 Andreas K. Foerster <akfquiz@akfoerster.de> #
 #                                                                          #
 # for more information see http://akfquiz.nongnu.org/                      #
 #                                                                          #
@@ -36,7 +36,7 @@ use warnings;
 use CGI::Carp qw(fatalsToBrowser);
 # I deliberately don't use the CGI module for efficiency
 
-my $version = '4.4.1-beta16';
+my $version = '4.4.1-beta17';
 my $prg_name = 'AKFQuizWeb';
 my $src_name = 'akfquizweb';
 my $prg_version = "$prg_name $version";
@@ -338,10 +338,10 @@ sub run_quiz {
       elsif (/^\s*(?:encoding|kodierung|charset|zeichensatz):\s*(.*)/i) 
             { $encoding=$+ }
       elsif (/^\s*(?:language|sprache):\s*(.*)/i) { &set_language($+) }
-      elsif (/^\s*htmlcode:\s*(\w+)/i) { $htmlcode=&is_true($+) }
-      elsif (/^\s*rtl:\s*(\w+)/i) { $rtl=&is_true($+) }
-      elsif (/^\s*bidi:\s*(\w+)/i) { $bidi=&is_true($+) }
-      elsif (/^\s*neutral:\s*(\w+)/i) { $neutral=&is_true($+) }
+      elsif (/^\s*htmlcode:\s*(\w*)/i) { $htmlcode=&is_true($+) }
+      elsif (/^\s*rtl:\s*(\w*)/i) { $rtl=&is_true($+) }
+      elsif (/^\s*bidi:\s*(\w*)/i) { $bidi=&is_true($+) }
+      elsif (/^\s*neutral:\s*(\w*)/i) { $neutral=&is_true($+) }
       elsif (/^\s*(?:assessmentur[il]|auswertungs?ur[il]
              |assessmentlink|auswertungs?link):\s*(.*)/ix) 
             { $assessmentlink=$+ }
@@ -351,7 +351,7 @@ sub run_quiz {
       elsif (/^\s*(?:keywords|stichworte):\s*(.*)/i) 
             { $keywords=&htmlconvert($+) }
       elsif (/^\s*javascript:\s*(.*)/i) { } # ignore
-      elsif (/^\s*noindex:\s*(\w+)/i) { $noindex=&is_true($+) }
+      elsif (/^\s*noindex:\s*(\w*)/i) { $noindex=&is_true($+) }
       elsif (/^\s*(?:default|standardantwort):\s*(.*)/i)
             { $default=&htmlconvert($+) }
       else { &error }
