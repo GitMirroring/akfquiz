@@ -36,7 +36,7 @@ use warnings;
 use CGI::Carp qw(fatalsToBrowser);
 # I deliberately don't use the CGI module for efficiency
 
-my $version = '4.4.1-beta17';
+my $version = '4.4.1-beta18';
 my $prg_name = 'AKFQuizWeb';
 my $src_name = 'akfquizweb';
 my $prg_version = "$prg_name $version";
@@ -732,7 +732,7 @@ sub evaluate {
     printf $m_solution_summary{$lang}, $points, $maxpoints;
     print "<br>\n";
     if ($points > 0) {
-      print "$m_solution_percent{$lang} ", &get_percentage, "%.\n";
+      print "$m_solution_percent{$lang} ", &get_percentage, "&#160;%.\n";
     } else { print "$m_solution_not_enough{$lang}" unless $neutral }
     print "<br><br>$m_time{$lang} $time" if $time;
     print "</strong></div>\n\n";
